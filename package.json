@@ -1,6 +1,6 @@
 {
   "name": "@joinalabs/emails",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "React Email templates for Joina event SaaS flows",
   "type": "module",
   "main": "./dist/index.js",

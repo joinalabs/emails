@@ -57,3 +57,36 @@ test("the workflow message's export is current and keeps its fields", () => {
     assert.ok(html.includes(field), field);
   }
 });
+
+test("the reservation e-mails: the reason, and Pedir de novo only with the form's link (space-booking@0.2.0)", async () => {
+  const { ReservationRefused, ReservationExpired } = await import(
+    "../src/templates/namespaces/event/index.js"
+  );
+  const { previewBrandNoLogo: brand } = await import("../src/preview/_fixtures.js");
+  const base = {
+    theme: "Snow" as const,
+    brand,
+    firstName: "Marina",
+    producer: "Casa Argila",
+    space: "Auditório",
+    when: "terça-feira, 9 de março de 2027, das 14:00 às 17:00",
+  };
+  const url = "https://casa-argila.joina.space/f/9yQ2Lk0vX4";
+  const refused = await render(<ReservationRefused {...base} reason="Em reforma." formUrl={url} />);
+  assert.match(refused, /Reserva recusada/);
+  assert.match(
+    refused,
+    /Casa Argila recusou sua reserva de Auditório em terça-feira, 9 de março de 2027/,
+  );
+  assert.match(refused, /Em reforma\./);
+  assert.ok(refused.includes(url));
+  assert.match(refused, /Pedir de novo/);
+  const noLink = await render(<ReservationRefused {...base} reason="Em reforma." />);
+  assert.doesNotMatch(noLink, /Pedir de novo/);
+
+  const expired = await render(<ReservationExpired {...base} />);
+  assert.match(expired, /Reserva expirada/);
+  assert.match(expired, /Ninguém de Casa Argila decidiu sua reserva de Auditório/);
+  assert.doesNotMatch(expired, /Pedir de novo/);
+  assert.doesNotMatch(expired, /Motivo/);
+});

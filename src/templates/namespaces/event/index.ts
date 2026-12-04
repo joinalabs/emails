@@ -31,6 +31,16 @@ export type {
 export { PurchaseChargedBack } from "./PurchaseChargedBack/index.js";
 export type { PurchaseRejectedCopy, PurchaseRejectedProps } from "./PurchaseRejected/index.js";
 export { PurchaseRejected } from "./PurchaseRejected/index.js";
+export type {
+  ReservationExpiredCopy,
+  ReservationExpiredProps,
+} from "./ReservationExpired/index.js";
+export { ReservationExpired, reservationExpiredCopy } from "./ReservationExpired/index.js";
+export type {
+  ReservationRefusedCopy,
+  ReservationRefusedProps,
+} from "./ReservationRefused/index.js";
+export { ReservationRefused, reservationRefusedCopy } from "./ReservationRefused/index.js";
 export type { TicketCopy, TicketProps } from "./Ticket/index.js";
 export { Ticket } from "./Ticket/index.js";
 export type { TicketCancelledCopy, TicketCancelledProps } from "./TicketCancelled/index.js";
